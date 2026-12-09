@@ -69,7 +69,7 @@ chmod 700 "$RUNTIME_DIR"
 runuser -u "$RUN_USER" -- env \
   HOME="/home/$RUN_USER" USER="$RUN_USER" LOGNAME="$RUN_USER" \
   XDG_RUNTIME_DIR="$RUNTIME_DIR" PULSE_RUNTIME_PATH="$RUNTIME_DIR/pulse" \
-  pulseaudio --start --exit-idle-time=-1 --log-target=file:"$LOG_DIR/pulseaudio.log"
+  pulseaudio --start --exit-idle-time=-1 --log-target=file:"/home/$RUN_USER/.config/selkies/pulseaudio.log"
 sleep 2
 runuser -u "$RUN_USER" -- env \
   HOME="/home/$RUN_USER" XDG_RUNTIME_DIR="$RUNTIME_DIR" \
