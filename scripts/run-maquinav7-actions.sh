@@ -112,9 +112,16 @@ SELKIES_ENV=(
   "SELKIES_UI_TITLE=MaquinaV7 - Ubuntu Cloud Desktop"
 )
 
+# Selkies session já cria os barramentos D-Bus e o Xvfb próprios.
+# Inicia o XFCE pelo executável para não depender da descoberta do arquivo .desktop.
+if ! command -v startxfce4 >/dev/null 2>&1; then
+  echo "::error::O comando startxfce4 não foi instalado pelo pacote xfce4."
+  exit 1
+fi
+
 runuser -u "$RUN_USER" -- env "${SELKIES_ENV[@]}" \
-  dbus-run-session -- "$SELKIES_BIN" session \
-  --session=xfce --port="$PORT" --enable-https=false \
+  "$SELKIES_BIN" session \
+  --session=startxfce4 --port="$PORT" --enable-https=false \
   --enable-basic-auth=true --mode=websockets --encoder=h264enc \
   --enable-resize=true --ui-title="MaquinaV7 - Ubuntu Cloud Desktop" \
   >"$LOG_DIR/selkies.log" 2>&1 &
