@@ -5,7 +5,7 @@ Projeto baseado no notebook original **MaquinaV7 — Ubuntu Cloud Desktop**.
 ## Dois modos separados
 
 1. **Validar e empacotar:** o workflow `MaquinaV7 - Validate` verifica o notebook e gera um ZIP.
-2. **Abrir desktop temporário:** o workflow `MaquinaV7 - Ubuntu Desktop` inicia Ubuntu 24.04 + XFCE4 + Selkies e cria uma URL HTTPS temporária para acessar pelo navegador.
+2. **Abrir desktop temporário:** o workflow `MaquinaV7 - Ubuntu Desktop` inicia Ubuntu 24.04 + KDE Plasma + Selkies + Prism Launcher (Minecraft Java) e cria uma URL HTTPS temporária para acessar pelo navegador.
 
 ## Iniciar o desktop
 
@@ -17,6 +17,7 @@ Depois:
 3. Clique em **Run workflow** e escolha entre 10 e 330 minutos.
 4. Abra o resumo da execução para pegar a URL HTTPS.
 5. Acesse a URL e entre com usuário `jeph` e a senha configurada no secret.
+6. Abra **Minecraft (Prism Launcher)** no menu KDE ou pelo atalho na área de trabalho. Entre com sua conta Microsoft que tenha Minecraft Java.
 
 Para encerrar antes, cancele o workflow.
 
@@ -24,9 +25,9 @@ Consulte [docs/GITHUB-ACTIONS-DESKTOP.md](docs/GITHUB-ACTIONS-DESKTOP.md) para i
 
 ## Limitações
 
-- O runner é temporário. Não é uma VM permanente e os arquivos do runner são apagados quando o job termina.
+- O runner é temporário. Não é uma VM permanente e os arquivos do runner, incluindo o Minecraft e os mundos baixados, são apagados quando o job termina. Faça backup dos mundos antes de encerrar.
 - O job pode ser encerrado pelos limites ou regras do GitHub.
-- GPU NVIDIA/NVENC não é garantida; a configuração usa CPU.
+- GPU NVIDIA/NVENC não é garantida; a configuração usa CPU. Minecraft pode ter desempenho baixo.
 - O Cloudflare Quick Tunnel gera uma URL pública temporária, protegida pelo login do Selkies. Não compartilhe URL e senha.
 - O notebook original foi escrito para Kaggle e permanece como referência; não é executado diretamente pelo workflow novo.
 
