@@ -23,7 +23,6 @@ cleanup() {
   set +e
   [[ -n "${TUNNEL_PID:-}" ]] && kill "$TUNNEL_PID" 2>/dev/null
   [[ -n "${SELKIES_PID:-}" ]] && kill "$SELKIES_PID" 2>/dev/null
-  runuser -u "$RUN_USER" -- pulseaudio -k 2>/dev/null
 }
 trap cleanup EXIT INT TERM
 
@@ -66,20 +65,7 @@ install -d -o "$RUN_USER" -g "$RUN_USER" "$RUNTIME_DIR/pulse"
 chown "$RUN_USER:$RUN_USER" "$RUNTIME_DIR"
 chmod 700 "$RUNTIME_DIR"
 
-PULSE_LOG="/home/$RUN_USER/.config/selkies/pulseaudio.log"
-# Áudio é opcional: uma falha no PulseAudio não deve impedir o desktop de abrir.
-if ! runuser -u "$RUN_USER" -- env \
-  HOME="/home/$RUN_USER" USER="$RUN_USER" LOGNAME="$RUN_USER" \
-  XDG_RUNTIME_DIR="$RUNTIME_DIR" PULSE_RUNTIME_PATH="$RUNTIME_DIR/pulse" \
-  pulseaudio --daemonize=yes --exit-idle-time=-1 --log-target="file:$PULSE_LOG"; then
-  echo "::warning::PulseAudio não iniciou; continuando sem áudio."
-  tail -n 60 "$PULSE_LOG" 2>/dev/null || true
-fi
-sleep 2
-runuser -u "$RUN_USER" -- env \
-  HOME="/home/$RUN_USER" XDG_RUNTIME_DIR="$RUNTIME_DIR" \
-  PULSE_RUNTIME_PATH="$RUNTIME_DIR/pulse" \
-  pactl load-module module-null-sink sink_name=output sink_properties=device.description=MaquinaV7-Audio >/dev/null 2>&1 || true
+# Áudio desativado para evitar falhas de inicialização; desktop funciona sem ele.
 
 # XFCE4 + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
 SELKIES_ENV=(
@@ -90,6 +76,7 @@ SELKIES_ENV=(
   "LANG=C.UTF-8"
   "XDG_RUNTIME_DIR=$RUNTIME_DIR"
   "PULSE_RUNTIME_PATH=$RUNTIME_DIR/pulse"
+  "PULSE_SERVER=unix:$RUNTIME_DIR/pulse/native"
   "PULSE_SERVER=unix:$RUNTIME_DIR/pulse/native"
   "SELKIES_WAYLAND=false"
   "SELKIES_PORT=$PORT"
@@ -105,13 +92,13 @@ SELKIES_ENV=(
   "SELKIES_FRAMERATE=30"
   "SELKIES_VIDEO_BITRATE=6000"
   "SELKIES_VIDEO_CRF=25"
-  "SELKIES_AUDIO_ENABLED=true"
-  "SELKIES_AUDIO_ON_START=true"
+  "SELKIES_AUDIO_ENABLED=false"
+  "SELKIES_AUDIO_ON_START=false"
   "SELKIES_AUDIO_DEVICE_NAME=output.monitor"
   "SELKIES_AUDIO_BITRATE=128000"
   "SELKIES_AUDIO_CHANNELS=2"
-  "SELKIES_MICROPHONE_ENABLED=true"
-  "SELKIES_MICROPHONE_ON_START=demand"
+  "SELKIES_MICROPHONE_ENABLED=false"
+  "SELKIES_MICROPHONE_ON_START=never"
   "SELKIES_ENABLE_CLIPBOARD=true"
   "SELKIES_ENABLE_BINARY_CLIPBOARD=true"
   "SELKIES_CLIPBOARD_SEAMLESS=true"
