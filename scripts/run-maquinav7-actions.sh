@@ -37,7 +37,7 @@ apt-get install -y --no-install-recommends \
   gstreamer1.0-tools gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
   gstreamer1.0-plugins-ugly gstreamer1.0-libav \
-  fonts-liberation fonts-noto-color-emoji unzip zip wget gpg
+  fonts-liberation fonts-noto-color-emoji unzip zip wget gpg sudo
 
 # Prism Launcher (Minecraft Java): repositório oficial do projeto para Ubuntu.
 curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL \
@@ -64,6 +64,11 @@ flatpak install --system --noninteractive -y flathub org.vinegarhq.Sober
 if ! id "$RUN_USER" >/dev/null 2>&1; then
   useradd --create-home --shell /bin/bash "$RUN_USER"
 fi
+# Permite administração via sudo sem senha nesta VM temporária do próprio usuário.
+usermod -aG sudo "$RUN_USER"
+printf '%s\n' "$RUN_USER ALL=(ALL:ALL) NOPASSWD:ALL" > /etc/sudoers.d/maquinav7
+chmod 440 /etc/sudoers.d/maquinav7
+visudo -cf /etc/sudoers.d/maquinav7
 install -d -o "$RUN_USER" -g "$RUN_USER" \
   "/home/$RUN_USER/.config/selkies" \
   "/home/$RUN_USER/Desktop" \
