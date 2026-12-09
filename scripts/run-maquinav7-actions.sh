@@ -58,7 +58,7 @@ python3 -m venv "$ROOT_DIR/venv"
 "$ROOT_DIR/venv/bin/python" -m pip install --upgrade pip
 "$ROOT_DIR/venv/bin/pip" install "selkies==2.2.1"
 
-# Áudio virtual para que Selkies encontre a saída do desktop.
+# Diretório de sessão do usuário do desktop.
 install -d -o "$RUN_USER" -g "$RUN_USER" "/run/user/$(id -u "$RUN_USER")"
 RUNTIME_DIR="/run/user/$(id -u "$RUN_USER")"
 install -d -o "$RUN_USER" -g "$RUN_USER" "$RUNTIME_DIR/pulse"
@@ -76,7 +76,6 @@ SELKIES_ENV=(
   "LANG=C.UTF-8"
   "XDG_RUNTIME_DIR=$RUNTIME_DIR"
   "PULSE_RUNTIME_PATH=$RUNTIME_DIR/pulse"
-  "PULSE_SERVER=unix:$RUNTIME_DIR/pulse/native"
   "PULSE_SERVER=unix:$RUNTIME_DIR/pulse/native"
   "SELKIES_WAYLAND=false"
   "SELKIES_PORT=$PORT"
