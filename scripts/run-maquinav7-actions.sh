@@ -149,18 +149,36 @@ chmod 755 "$ROOT_DIR/cloudflared"
 TUNNEL_PID=$!
 
 PUBLIC_URL=""
-for i in $(seq 1 90); do
-  PUBLIC_URL="$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG_DIR/cloudflared.log" | head -n 1 || true)"
+# Quick Tunnels podem responder 429 quando o IP do runner está temporariamente limitado.
+# Tenta novamente com espera crescente antes de declarar falha.
+for attempt in 1 2 3 4; do
+  : > "$LOG_DIR/cloudflared.log"
+  "$ROOT_DIR/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" \
+    >"$LOG_DIR/cloudflared.log" 2>&1 &
+  TUNNEL_PID=$!
+
+  for i in $(seq 1 45); do
+    PUBLIC_URL="$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG_DIR/cloudflared.log" | head -n 1 || true)"
+    [[ -n "$PUBLIC_URL" ]] && break
+    if ! kill -0 "$TUNNEL_PID" 2>/dev/null; then
+      break
+    fi
+    sleep 2
+  done
+
   [[ -n "$PUBLIC_URL" ]] && break
-  if ! kill -0 "$TUNNEL_PID" 2>/dev/null; then
-    echo "::error::Cloudflare Tunnel encerrou durante a inicialização."
-    tail -n 80 "$LOG_DIR/cloudflared.log" || true
-    exit 1
+  kill "$TUNNEL_PID" 2>/dev/null || true
+  wait "$TUNNEL_PID" 2>/dev/null || true
+  TUNNEL_PID=""
+  if (( attempt < 4 )); then
+    WAIT_SECONDS=$((attempt * 20))
+    echo "Cloudflare não criou o túnel (tentativa $attempt/4). Nova tentativa em $WAIT_SECONDS segundos..."
+    sleep "$WAIT_SECONDS"
   fi
-  sleep 2
 done
+
 if [[ -z "$PUBLIC_URL" ]]; then
-  echo "::error::Não foi possível obter a URL do túnel."
+  echo "::error::Cloudflare não conseguiu criar o Quick Tunnel após 4 tentativas."
   tail -n 80 "$LOG_DIR/cloudflared.log" || true
   exit 1
 fi
