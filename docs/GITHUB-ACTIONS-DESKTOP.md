@@ -5,7 +5,7 @@ Esta versão mantém o notebook original de Kaggle como referência e adiciona u
 ## O que foi adicionado
 
 - Workflow manual `.github/workflows/maquinav7-desktop.yml`.
-- Script `scripts/run-maquinav7-actions.sh` para preparar Ubuntu 24.04, XFCE4, áudio PulseAudio, Selkies 2.2.1 e Cloudflare Quick Tunnel.
+- Script `scripts/run-maquinav7-actions.sh` para preparar Ubuntu 24.04, KDE Plasma, áudio PulseAudio, Selkies 2.2.1 e Cloudflare Quick Tunnel.
 - Login obrigatório do Selkies. A senha vem de um GitHub Secret, não fica no código e não é impressa nos logs.
 - Sessão com duração configurável de 10 a 330 minutos.
 - O workflow de validação do notebook continua separado e não foi alterado.
