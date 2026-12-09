@@ -66,15 +66,20 @@ install -d -o "$RUN_USER" -g "$RUN_USER" "$RUNTIME_DIR/pulse"
 chown "$RUN_USER:$RUN_USER" "$RUNTIME_DIR"
 chmod 700 "$RUNTIME_DIR"
 
-runuser -u "$RUN_USER" -- env \
+PULSE_LOG="/home/$RUN_USER/.config/selkies/pulseaudio.log"
+# Áudio é opcional: uma falha no PulseAudio não deve impedir o desktop de abrir.
+if ! runuser -u "$RUN_USER" -- env \
   HOME="/home/$RUN_USER" USER="$RUN_USER" LOGNAME="$RUN_USER" \
   XDG_RUNTIME_DIR="$RUNTIME_DIR" PULSE_RUNTIME_PATH="$RUNTIME_DIR/pulse" \
-  pulseaudio --start --exit-idle-time=-1 --log-target=file:"/home/$RUN_USER/.config/selkies/pulseaudio.log"
+  pulseaudio --daemonize=yes --exit-idle-time=-1 --log-target="file:$PULSE_LOG"; then
+  echo "::warning::PulseAudio não iniciou; continuando sem áudio."
+  tail -n 60 "$PULSE_LOG" 2>/dev/null || true
+fi
 sleep 2
 runuser -u "$RUN_USER" -- env \
   HOME="/home/$RUN_USER" XDG_RUNTIME_DIR="$RUNTIME_DIR" \
   PULSE_RUNTIME_PATH="$RUNTIME_DIR/pulse" \
-  pactl load-module module-null-sink sink_name=output sink_properties=device.description=MaquinaV7-Audio >/dev/null || true
+  pactl load-module module-null-sink sink_name=output sink_properties=device.description=MaquinaV7-Audio >/dev/null 2>&1 || true
 
 # XFCE4 + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
 SELKIES_ENV=(
