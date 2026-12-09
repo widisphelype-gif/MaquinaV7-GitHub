@@ -56,6 +56,11 @@ apt-get update
 # Java 17 atende Minecraft 1.17–1.20.4; Java 21 atende versões 1.20.5+.
 apt-get install -y --no-install-recommends prismlauncher openjdk-17-jre openjdk-21-jre
 
+# Roblox Player via Sober (Flatpak/Flathub). Projeto comunitário, não oficial.
+apt-get install -y --no-install-recommends flatpak xdg-desktop-portal xdg-desktop-portal-gtk
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --system --noninteractive -y flathub org.vinegarhq.Sober
+
 if ! id "$RUN_USER" >/dev/null 2>&1; then
   useradd --create-home --shell /bin/bash "$RUN_USER"
 fi
