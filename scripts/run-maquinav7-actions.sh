@@ -30,7 +30,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
   ca-certificates curl wget git dbus-x11 x11-utils x11-xserver-utils \
-  xfce4 xfce4-terminal thunar plank \
+  plasma-desktop plasma-workspace kwin-x11 dolphin konsole \
   pulseaudio pulseaudio-utils \
   python3 python3-venv python3-pip \
   ffmpeg mesa-utils libgl1 libegl1 \
@@ -74,6 +74,11 @@ SELKIES_ENV=(
   "LOGNAME=$RUN_USER"
   "PATH=$ROOT_DIR/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   "LANG=C.UTF-8"
+  "XDG_CURRENT_DESKTOP=KDE"
+  "XDG_SESSION_DESKTOP=KDE"
+  "XDG_SESSION_TYPE=x11"
+  "KDE_FULL_SESSION=true"
+  "QT_X11_NO_MITSHM=1"
   "XDG_RUNTIME_DIR=$RUNTIME_DIR"
   "PULSE_RUNTIME_PATH=$RUNTIME_DIR/pulse"
   "PULSE_SERVER=unix:$RUNTIME_DIR/pulse/native"
@@ -112,16 +117,15 @@ SELKIES_ENV=(
   "SELKIES_UI_TITLE=MaquinaV7 - Ubuntu Cloud Desktop"
 )
 
-# Selkies session já cria os barramentos D-Bus e o Xvfb próprios.
-# Inicia o XFCE pelo executável para não depender da descoberta do arquivo .desktop.
-if ! command -v startxfce4 >/dev/null 2>&1; then
-  echo "::error::O comando startxfce4 não foi instalado pelo pacote xfce4."
+# Selkies session cria os barramentos D-Bus e o Xvfb; inicia o KDE em X11.
+if ! command -v startplasma-x11 >/dev/null 2>&1; then
+  echo "::error::O comando startplasma-x11 não foi instalado pelo KDE Plasma."
   exit 1
 fi
 
 runuser -u "$RUN_USER" -- env "${SELKIES_ENV[@]}" \
   "$SELKIES_BIN" session \
-  --session=startxfce4 --port="$PORT" --enable-https=false \
+  --session=startplasma-x11 --port="$PORT" --enable-https=false \
   --enable-basic-auth=true --mode=websockets --encoder=h264enc \
   --enable-resize=true --ui-title="MaquinaV7 - Ubuntu Cloud Desktop" \
   >"$LOG_DIR/selkies.log" 2>&1 &
@@ -194,7 +198,7 @@ echo "URL_DO_DESKTOP=$PUBLIC_URL" >> "$GITHUB_STEP_SUMMARY"
   echo "- **URL:** $PUBLIC_URL"
   echo "- **Usuário:** jeph"
   echo "- **Senha:** use o valor configurado no Secret `MAQUINAV7_PASSWORD` (não aparece nos logs)."
-  echo "- **Desktop:** Ubuntu + XFCE4 + Selkies"
+  echo "- **Desktop:** Ubuntu + KDE Plasma (X11) + Selkies"
   echo "- **Transporte:** WebSocket via HTTPS Tunnel"
   echo "- **Tempo:** sessão temporária do GitHub Actions."
 } >> "$GITHUB_STEP_SUMMARY"
