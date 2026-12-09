@@ -67,7 +67,7 @@ chmod 700 "$RUNTIME_DIR"
 
 # Áudio desativado para evitar falhas de inicialização; desktop funciona sem ele.
 
-# XFCE4 + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
+# KDE Plasma + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
 SELKIES_ENV=(
   "HOME=/home/$RUN_USER"
   "USER=$RUN_USER"
