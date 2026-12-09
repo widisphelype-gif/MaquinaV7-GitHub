@@ -29,4 +29,4 @@ jobs:
         env:
           MAQUINAV7_PASSWORD: ${{ secrets.MAQUINAV7_PASSWORD }}
           MAQUINAV7_DURATION_MINUTES: ${{ inputs.duration_minutes }}
-        run: bash scripts/run-maquinav7-actions.sh
+        run: sudo -E bash scripts/run-maquinav7-actions.sh
