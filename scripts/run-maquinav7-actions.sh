@@ -144,10 +144,6 @@ fi
 curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
   -o "$ROOT_DIR/cloudflared"
 chmod 755 "$ROOT_DIR/cloudflared"
-"$ROOT_DIR/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" \
-  >"$LOG_DIR/cloudflared.log" 2>&1 &
-TUNNEL_PID=$!
-
 PUBLIC_URL=""
 # Quick Tunnels podem responder 429 quando o IP do runner está temporariamente limitado.
 # Tenta novamente com espera crescente antes de declarar falha.
