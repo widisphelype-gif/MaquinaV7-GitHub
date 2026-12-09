@@ -47,6 +47,7 @@ install -d -o "$RUN_USER" -g "$RUN_USER" \
   "/home/$RUN_USER/.config/selkies" \
   "/home/$RUN_USER/Desktop" \
   "$ROOT_DIR"
+chown -R "$RUN_USER:$RUN_USER" "$ROOT_DIR"
 
 printf '%s' "$MAQUINAV7_PASSWORD" > "$PASSWORD_FILE"
 chmod 600 "$PASSWORD_FILE"
@@ -61,6 +62,7 @@ python3 -m venv "$ROOT_DIR/venv"
 # Áudio virtual para que Selkies encontre a saída do desktop.
 install -d -o "$RUN_USER" -g "$RUN_USER" "/run/user/$(id -u "$RUN_USER")"
 RUNTIME_DIR="/run/user/$(id -u "$RUN_USER")"
+install -d -o "$RUN_USER" -g "$RUN_USER" "$RUNTIME_DIR/pulse"
 chown "$RUN_USER:$RUN_USER" "$RUNTIME_DIR"
 chmod 700 "$RUNTIME_DIR"
 
