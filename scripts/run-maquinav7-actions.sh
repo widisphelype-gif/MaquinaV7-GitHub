@@ -40,8 +40,9 @@ apt-get install -y --no-install-recommends \
   fonts-liberation fonts-noto-color-emoji unzip zip wget gpg
 
 # Prism Launcher (Minecraft Java): repositório oficial do projeto para Ubuntu.
-wget -q https://prism-launcher-for-debian.github.io/repo/prismlauncher.gpg \\
-  -O /usr/share/keyrings/prismlauncher-archive-keyring.gpg
+curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL \
+  https://prism-launcher-for-debian.github.io/repo/prismlauncher.gpg \
+  -o /usr/share/keyrings/prismlauncher-archive-keyring.gpg
 chmod 644 /usr/share/keyrings/prismlauncher-archive-keyring.gpg
 UBUNTU_SUITE="$(. /etc/os-release; echo "${UBUNTU_CODENAME:-${VERSION_CODENAME}}")"
 cat > /etc/apt/sources.list.d/prismlauncher.sources <<EOF
