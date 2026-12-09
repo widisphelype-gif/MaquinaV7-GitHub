@@ -85,6 +85,20 @@ EOF
 chown "$RUN_USER:$RUN_USER" "/home/$RUN_USER/Desktop/Minecraft.desktop"
 chmod 755 "/home/$RUN_USER/Desktop/Minecraft.desktop"
 
+cat > "/home/$RUN_USER/Desktop/Roblox.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Roblox (Sober)
+Comment=Iniciar Roblox pelo Sober
+Exec=flatpak run org.vinegarhq.Sober
+Icon=org.vinegarhq.Sober
+Terminal=false
+Categories=Game;
+EOF
+chown "$RUN_USER:$RUN_USER" "/home/$RUN_USER/Desktop/Roblox.desktop"
+chmod 755 "/home/$RUN_USER/Desktop/Roblox.desktop"
+
 printf '%s' "$MAQUINAV7_PASSWORD" > "$PASSWORD_FILE"
 chmod 600 "$PASSWORD_FILE"
 chown "$RUN_USER:$RUN_USER" "$PASSWORD_FILE"
