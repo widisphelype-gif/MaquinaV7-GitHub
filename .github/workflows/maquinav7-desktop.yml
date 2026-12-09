@@ -1,0 +1,32 @@
+name: MaquinaV7 - Ubuntu Desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: "Tempo máximo da sessão (10 a 330 minutos)"
+        required: true
+        default: "60"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maquinav7-desktop
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    name: Start temporary Ubuntu desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Start MaquinaV7
+        env:
+          MAQUINAV7_PASSWORD: ${{ secrets.MAQUINAV7_PASSWORD }}
+          MAQUINAV7_DURATION_MINUTES: ${{ inputs.duration_minutes }}
+        run: bash scripts/run-maquinav7-actions.sh
