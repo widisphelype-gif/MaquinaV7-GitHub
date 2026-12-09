@@ -5,7 +5,7 @@ Esta versão mantém o notebook original de Kaggle como referência e adiciona u
 ## O que foi adicionado
 
 - Workflow manual `.github/workflows/maquinav7-desktop.yml`.
-- Script `scripts/run-maquinav7-actions.sh` para preparar Ubuntu 24.04, KDE Plasma, áudio PulseAudio, Selkies 2.2.1 e Cloudflare Quick Tunnel.
+- Script `scripts/run-maquinav7-actions.sh` para preparar Ubuntu 24.04, KDE Plasma, Prism Launcher (Minecraft Java), Java 17/21, Selkies 2.2.1 e Cloudflare Quick Tunnel.
 - Login obrigatório do Selkies. A senha vem de um GitHub Secret, não fica no código e não é impressa nos logs.
 - Sessão com duração configurável de 10 a 330 minutos.
 - O workflow de validação do notebook continua separado e não foi alterado.
@@ -34,9 +34,9 @@ Para desligar antes, cancele a execução do workflow.
 ## Limites importantes
 
 - É uma VM/runner hospedada e temporária, não uma máquina virtual persistente.
-- O desktop só existe enquanto o job estiver executando. Ao terminar/cancelar, a URL deixa de funcionar e os arquivos criados no runner são descartados.
+- O desktop só existe enquanto o job estiver executando. Ao terminar/cancelar, a URL deixa de funcionar e os arquivos criados no runner, incluindo instâncias e mundos baixados, são descartados. Faça backup dos mundos antes de encerrar.
 - A duração pedida é limitada a 330 minutos; o GitHub também pode encerrar jobs por limites da plataforma ou indisponibilidade.
-- Runner hospedado padrão não garante GPU NVIDIA/NVENC. Esta configuração usa codificação por CPU; desempenho e FPS dependem da carga e da rede.
+- Runner hospedado padrão não garante GPU NVIDIA/NVENC. Esta configuração usa codificação por CPU; desempenho e FPS dependem da carga e da rede. Minecraft pode ficar lento e não há garantia de desempenho para jogar.
 - Cloudflare Quick Tunnel fornece uma URL pública temporária. A autenticação do Selkies fica ligada; não compartilhe a URL e a senha com outras pessoas.
 - O workflow instala pacotes do Ubuntu, Selkies do PyPI e cloudflared do repositório oficial do Cloudflare durante a execução.
 
