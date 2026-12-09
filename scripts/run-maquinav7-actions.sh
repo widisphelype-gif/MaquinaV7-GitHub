@@ -52,6 +52,7 @@ printf '%s' "$MAQUINAV7_PASSWORD" > "$PASSWORD_FILE"
 chmod 600 "$PASSWORD_FILE"
 chown "$RUN_USER:$RUN_USER" "$PASSWORD_FILE"
 unset MAQUINAV7_PASSWORD
+PASSWORD_VALUE="$(cat "$PASSWORD_FILE")"
 
 python3 -m venv "$ROOT_DIR/venv"
 "$ROOT_DIR/venv/bin/python" -m pip install --upgrade pip
@@ -90,6 +91,7 @@ SELKIES_ENV=(
   "SELKIES_ENABLE_BASIC_AUTH=true"
   "SELKIES_BASIC_AUTH_USER=jeph"
   "SELKIES_BASIC_AUTH_PASSWORD_FILE=$PASSWORD_FILE"
+  "SELKIES_BASIC_AUTH_PASSWORD=$PASSWORD_VALUE"
   "SELKIES_MODE=websockets"
   "SELKIES_ENCODER=h264enc"
   "SELKIES_USE_CPU=true"
@@ -124,6 +126,7 @@ runuser -u "$RUN_USER" -- env "${SELKIES_ENV[@]}" \
   --enable-resize=true --ui-title="MaquinaV7 - Ubuntu Cloud Desktop" \
   >"$LOG_DIR/selkies.log" 2>&1 &
 SELKIES_PID=$!
+unset PASSWORD_VALUE SELKIES_ENV
 
 echo "Aguardando Selkies iniciar..."
 for i in $(seq 1 120); do
