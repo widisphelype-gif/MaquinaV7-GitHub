@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT_DIR="${RUNNER_TEMP}/MaquinaV7"
+ROOT_DIR="/opt/maquinav7"
 PORT="8080"
 RUN_USER="maquinav7"
 SELKIES_BIN="${ROOT_DIR}/venv/bin/selkies"
