@@ -37,7 +37,23 @@ apt-get install -y --no-install-recommends \
   gstreamer1.0-tools gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
   gstreamer1.0-plugins-ugly gstreamer1.0-libav \
-  fonts-liberation fonts-noto-color-emoji unzip zip
+  fonts-liberation fonts-noto-color-emoji unzip zip wget gpg
+
+# Prism Launcher (Minecraft Java): repositório oficial do projeto para Ubuntu.
+wget -q https://prism-launcher-for-debian.github.io/repo/prismlauncher.gpg \\
+  -O /usr/share/keyrings/prismlauncher-archive-keyring.gpg
+chmod 644 /usr/share/keyrings/prismlauncher-archive-keyring.gpg
+UBUNTU_SUITE="$(. /etc/os-release; echo "${UBUNTU_CODENAME:-${VERSION_CODENAME}}")"
+cat > /etc/apt/sources.list.d/prismlauncher.sources <<EOF
+Types: deb
+URIs: https://prism-launcher-for-debian.github.io/repo
+Suites: ${UBUNTU_SUITE}
+Components: main
+Signed-By: /usr/share/keyrings/prismlauncher-archive-keyring.gpg
+EOF
+apt-get update
+# Java 17 atende Minecraft 1.17–1.20.4; Java 21 atende versões 1.20.5+.
+apt-get install -y --no-install-recommends prismlauncher openjdk-17-jre openjdk-21-jre
 
 if ! id "$RUN_USER" >/dev/null 2>&1; then
   useradd --create-home --shell /bin/bash "$RUN_USER"
@@ -47,6 +63,21 @@ install -d -o "$RUN_USER" -g "$RUN_USER" \
   "/home/$RUN_USER/Desktop" \
   "$ROOT_DIR"
 chown -R "$RUN_USER:$RUN_USER" "$ROOT_DIR"
+
+# Atalho visível na área de trabalho do KDE.
+cat > "/home/$RUN_USER/Desktop/Minecraft.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Minecraft (Prism Launcher)
+Comment=Iniciar Minecraft Java pelo Prism Launcher
+Exec=prismlauncher
+Icon=applications-games
+Terminal=false
+Categories=Game;
+EOF
+chown "$RUN_USER:$RUN_USER" "/home/$RUN_USER/Desktop/Minecraft.desktop"
+chmod 755 "/home/$RUN_USER/Desktop/Minecraft.desktop"
 
 printf '%s' "$MAQUINAV7_PASSWORD" > "$PASSWORD_FILE"
 chmod 600 "$PASSWORD_FILE"
