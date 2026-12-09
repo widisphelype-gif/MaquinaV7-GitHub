@@ -43,3 +43,7 @@ scripts/run-maquinav7-actions.sh
 requirements-dev.txt
 README.md
 ```
+
+
+### Roblox
+O script instala o Sober via Flatpak e cria um atalho na área de trabalho. Sober é um projeto comunitário não oficial para Roblox, não é suportado pela Roblox. **Atenção:** o Sober exige gráficos compatíveis e não oferece suporte garantido a máquinas virtuais sem GPU passthrough; no runner do GitHub Actions, o Roblox pode não abrir ou apresentar falhas gráficas. A instalação do pacote não garante que o jogo funcione nessa VM.
