@@ -31,6 +31,15 @@ Consulte [docs/GITHUB-ACTIONS-DESKTOP.md](docs/GITHUB-ACTIONS-DESKTOP.md) para i
 - O Cloudflare Quick Tunnel gera uma URL pública temporária, protegida pelo login do Selkies. Não compartilhe URL e senha.
 - O notebook original foi escrito para Kaggle e permanece como referência; não é executado diretamente pelo workflow novo.
 
+
+## Google Colab com GPU
+
+[![Abrir MaquinaV7 no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/widisphelype-gif/MaquinaV7-GitHub/blob/main/notebooks/MaquinaV7-Colab-GPU.ipynb)
+
+O notebook integrado está em [notebooks/MaquinaV7-Colab-GPU.ipynb](notebooks/MaquinaV7-Colab-GPU.ipynb). Abra pelo botão acima, selecione GPU em **Ambiente de execução → Alterar tipo de ambiente de execução** e execute as células em ordem.
+
+**Atenção:** o Colab gratuito não permite desktops remotos/controle remoto. A parte de desktop remoto só deve ser usada em runtime pago com saldo positivo de unidades de computação, de acordo com as [regras oficiais do Colab](https://research.google.com/colaboratory/intl/pt-BR/faq.html). O tipo de GPU e o acesso variam; não há garantia de NVENC, OpenGL/Vulkan ou FPS.
+
 ## Estrutura
 
 ```text
