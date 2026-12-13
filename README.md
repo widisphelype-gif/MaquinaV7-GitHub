@@ -5,7 +5,7 @@ Projeto baseado no notebook original **MaquinaV7 — Ubuntu Cloud Desktop**.
 ## Dois modos separados
 
 1. **Validar e empacotar:** o workflow `MaquinaV7 - Validate` verifica o notebook e gera um ZIP.
-2. **Abrir desktop temporário:** o workflow `MaquinaV7 - Ubuntu Desktop` inicia Ubuntu 24.04 + KDE Plasma + Selkies + Prism Launcher (Minecraft Java) e cria uma URL HTTPS temporária para acessar pelo navegador.
+2. **Abrir desktop temporário:** o workflow `MaquinaV7 - Ubuntu Desktop` inicia Ubuntu 24.04 + XFCE + Selkies + Prism Launcher (Minecraft Java) e cria uma URL HTTPS temporária para acessar pelo navegador.
 
 ## Iniciar o desktop
 
@@ -17,7 +17,7 @@ Depois:
 3. Clique em **Run workflow** e escolha entre 10 e 330 minutos.
 4. Abra o resumo da execução para pegar a URL HTTPS.
 5. Acesse a URL e entre com usuário `jeph` e a senha configurada no secret.
-6. Abra **Minecraft (Prism Launcher)** no menu KDE ou pelo atalho na área de trabalho. Entre com sua conta Microsoft que tenha Minecraft Java.
+6. Abra **Minecraft (Prism Launcher)** no menu XFCE ou pelo atalho na área de trabalho. Entre com sua conta Microsoft que tenha Minecraft Java.
 
 Para encerrar antes, cancele o workflow.
 
