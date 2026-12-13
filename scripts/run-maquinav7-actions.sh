@@ -30,7 +30,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
   ca-certificates curl wget git dbus-x11 x11-utils x11-xserver-utils \
-  plasma-desktop plasma-workspace kwin-x11 dolphin konsole \
+  xfce4 xfce4-goodies xfce4-session xfce4-panel xfdesktop4 xfwm4 thunar xfce4-terminal \
   pulseaudio pulseaudio-utils \
   python3 python3-venv python3-pip \
   ffmpeg mesa-utils libgl1 libegl1 \
@@ -75,7 +75,7 @@ install -d -o "$RUN_USER" -g "$RUN_USER" \
   "$ROOT_DIR"
 chown -R "$RUN_USER:$RUN_USER" "$ROOT_DIR"
 
-# Atalho visível na área de trabalho do KDE.
+# Atalho visível na área de trabalho do XFCE.
 cat > "/home/$RUN_USER/Desktop/Minecraft.desktop" <<'EOF'
 [Desktop Entry]
 Version=1.0
@@ -123,17 +123,16 @@ chmod 700 "$RUNTIME_DIR"
 
 # Áudio desativado para evitar falhas de inicialização; desktop funciona sem ele.
 
-# KDE Plasma + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
+# XFCE + Selkies: transporte WebSocket funciona pelo túnel HTTP/TCP.
 SELKIES_ENV=(
   "HOME=/home/$RUN_USER"
   "USER=$RUN_USER"
   "LOGNAME=$RUN_USER"
   "PATH=$ROOT_DIR/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   "LANG=C.UTF-8"
-  "XDG_CURRENT_DESKTOP=KDE"
-  "XDG_SESSION_DESKTOP=KDE"
+  "XDG_CURRENT_DESKTOP=XFCE"
+  "XDG_SESSION_DESKTOP=xfce"
   "XDG_SESSION_TYPE=x11"
-  "KDE_FULL_SESSION=true"
   "QT_X11_NO_MITSHM=1"
   "XDG_RUNTIME_DIR=$RUNTIME_DIR"
   "PULSE_RUNTIME_PATH=$RUNTIME_DIR/pulse"
@@ -173,15 +172,15 @@ SELKIES_ENV=(
   "SELKIES_UI_TITLE=MaquinaV7 - Ubuntu Cloud Desktop"
 )
 
-# Selkies session cria os barramentos D-Bus e o Xvfb; inicia o KDE em X11.
-if ! command -v startplasma-x11 >/dev/null 2>&1; then
-  echo "::error::O comando startplasma-x11 não foi instalado pelo KDE Plasma."
+# Selkies session cria os barramentos D-Bus e o Xvfb; inicia o XFCE em X11.
+if ! command -v xfce4-session >/dev/null 2>&1; then
+  echo "::error::O comando xfce4-session não foi instalado pelo XFCE."
   exit 1
 fi
 
 runuser -u "$RUN_USER" -- env "${SELKIES_ENV[@]}" \
   "$SELKIES_BIN" session \
-  --session=startplasma-x11 --port="$PORT" --enable-https=false \
+  --session=xfce --port="$PORT" --enable-https=false \
   --enable-basic-auth=true --mode=websockets --encoder=h264enc \
   --enable-resize=true --ui-title="MaquinaV7 - Ubuntu Cloud Desktop" \
   >"$LOG_DIR/selkies.log" 2>&1 &
@@ -254,7 +253,7 @@ echo "URL_DO_DESKTOP=$PUBLIC_URL" >> "$GITHUB_STEP_SUMMARY"
   echo "- **URL:** $PUBLIC_URL"
   echo "- **Usuário:** jeph"
   echo "- **Senha:** use o valor configurado no Secret `MAQUINAV7_PASSWORD` (não aparece nos logs)."
-  echo "- **Desktop:** Ubuntu + KDE Plasma (X11) + Selkies"
+  echo "- **Desktop:** Ubuntu + XFCE (X11) + Selkies"
   echo "- **Transporte:** WebSocket via HTTPS Tunnel"
   echo "- **Tempo:** sessão temporária do GitHub Actions."
 } >> "$GITHUB_STEP_SUMMARY"
